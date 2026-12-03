@@ -2,11 +2,15 @@
 
 import { usePathname } from "next/navigation"
 
-import { sectionOf } from "@/lib/nav-config"
+import { sectionOf, sectionTheme } from "@/lib/nav-config"
 
-/** Gradient kicker naming the page's section (or an explicit eyebrow such as "Core component"). */
-export function SectionKicker({ eyebrow }: { eyebrow?: string }) {
+/** Kicker naming the page's section, in that section's accent colour (or an explicit label). */
+export function SectionKicker({ label }: { label?: string }) {
   const section = sectionOf(usePathname())
-  const label = [section, eyebrow].filter(Boolean).join(" · ")
-  return label ? <p className="brand-kicker mb-4">{label}</p> : null
+  const text = label ?? section
+  return text ? (
+    <p className="mb-2 text-[0.95rem] font-semibold" style={{ color: sectionTheme(section).accent }}>
+      {text}
+    </p>
+  ) : null
 }

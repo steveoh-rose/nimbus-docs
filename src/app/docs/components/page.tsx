@@ -3,7 +3,7 @@ import { ArrowRight } from "@nimbus/assets/icons/app"
 
 import { DocShell } from "@/components/doc-shell"
 import { ComponentThumbnail } from "@/components/nimbus/component-thumbnails"
-import { componentSlug, componentTiers } from "@/lib/nimbus-nav"
+import { GUIDELINES_ONLY, componentLabel, componentSlug, componentTiers } from "@/lib/nimbus-nav"
 import { cn } from "@/lib/utils"
 
 export const metadata = { title: "Components" }
@@ -73,18 +73,25 @@ function ComponentCard({ name, dense }: { name: string; dense?: boolean }) {
   )
 }
 
+const HEADINGS = [
+  { depth: 2 as const, text: "Core components", slug: "core-components" },
+  { depth: 2 as const, text: "Complex components", slug: "complex-components" },
+  { depth: 2 as const, text: "In design", slug: "in-design" },
+]
+
 export default function ComponentsOverviewPage() {
   const { core, complex } = componentTiers()
 
   return (
     <DocShell
-      title="Components"
+      title="Overview"
       description="Every Nimbus component, grouped by how many moving parts it has. Each one is documented from the same Storybook stories the code ships with."
+      headings={HEADINGS}
     >
       <div className="space-y-12">
-        <section>
-          <p className="brand-kicker">{core.length} primitives</p>
-          <h2 className="mt-3 mb-1 font-heading text-2xl font-semibold tracking-tight">Core components</h2>
+        <section id="core-components" className="scroll-mt-28">
+          <p className="text-[0.8rem] font-semibold text-[var(--color-primary-300)]">{core.length} primitives</p>
+          <h2 className="mt-2 mb-1 font-heading text-2xl font-semibold tracking-tight">Core components</h2>
           <p className="mb-6 text-muted-foreground">Single-purpose primitives — the building blocks for everything else.</p>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {core.map((name) => (
@@ -93,15 +100,36 @@ export default function ComponentsOverviewPage() {
           </div>
         </section>
 
-        <section>
-          <p className="brand-kicker">{complex.length} composites</p>
-          <h2 className="mt-3 mb-1 font-heading text-2xl font-semibold tracking-tight">Complex components</h2>
+        <section id="complex-components" className="scroll-mt-28">
+          <p className="text-[0.8rem] font-semibold text-[var(--color-primary-300)]">{complex.length} composites</p>
+          <h2 className="mt-2 mb-1 font-heading text-2xl font-semibold tracking-tight">Complex components</h2>
           <p className="mb-6 text-muted-foreground">Composite, overlay-driven or data-heavy components, built from the core set.</p>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {complex.map((name) => (
               <ComponentCard key={name} name={name} dense />
             ))}
           </div>
+        </section>
+
+        <section id="in-design" className="scroll-mt-28">
+          <p className="text-[0.8rem] font-semibold text-[var(--color-primary-300)]">{GUIDELINES_ONLY.length} planned</p>
+          <h2 className="mt-2 mb-1 font-heading text-2xl font-semibold tracking-tight">In design</h2>
+          <p className="mb-6 text-muted-foreground">
+            Components with agreed usage rules that aren&apos;t in nimbus-ui yet. Their pages hold the guidelines only.
+          </p>
+          <ul className="flex flex-wrap gap-2.5">
+            {GUIDELINES_ONLY.map((name) => (
+              <li key={name}>
+                <Link
+                  href={`/docs/components/${componentSlug(name)}`}
+                  className="inline-flex items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-[0.85rem] font-semibold text-foreground transition-colors hover:bg-muted"
+                >
+                  {componentLabel(name)}
+                  <ArrowRight className="size-3.5 text-muted-foreground" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </DocShell>

@@ -21,38 +21,29 @@ function nimbusVersion() {
 export function SiteHeader() {
   const version = nimbusVersion()
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-5 px-4 lg:px-8">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-8 px-4 lg:px-8">
         <MobileNav />
 
         <Link href="/" aria-label={`${siteConfig.name} home`} className="flex shrink-0 items-center rounded-md py-1">
-          <NimbusLogo width={92} />
+          <NimbusLogo width={84} />
         </Link>
 
         <div className="hidden lg:block">
           <SectionTabs />
         </div>
 
-        <div className="ml-auto flex flex-1 items-center justify-end gap-2 lg:flex-none">
+        <div className="ml-auto flex flex-1 items-center justify-end gap-4 lg:flex-none">
           <CommandMenu />
-          {version ? (
-            <a
-              href={siteConfig.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden h-8 items-center rounded-full bg-[var(--color-primary-100)] px-3 text-xs font-semibold text-[var(--color-primary-500)] transition-colors hover:bg-[var(--color-primary-200)] sm:inline-flex"
-            >
-              v{version}
-            </a>
-          ) : null}
           <a
             href={siteConfig.githubUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="GitHub"
-            className="hidden size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+            aria-label={version ? `nimbus-ui v${version} on GitHub` : "nimbus-ui on GitHub"}
+            className="hidden h-[30px] items-center gap-1.5 rounded-md border bg-background px-2.5 text-[0.8rem] font-semibold text-foreground transition-colors hover:bg-muted sm:inline-flex"
           >
-            <GitHubMarkIcon className="size-[18px]" />
+            <GitHubMarkIcon className="size-4" />
+            {version ? `v${version}` : "GitHub"}
           </a>
         </div>
       </div>

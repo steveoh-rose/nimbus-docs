@@ -14,6 +14,20 @@ import { PatternIndex } from "@/components/content/pattern-index"
 import { ValidationDemo } from "@/components/content/validation-demo"
 import { ContrastConsistencyTable, PaletteFamilySwatches } from "@/components/content/color-system-visuals"
 import { List, Info } from "@nimbus/assets/icons/app"
+import { CodeBlock } from "@/components/code-block"
+import { CodeFile } from "@/components/code-file"
+import { CommandTabs } from "@/components/content/command-tabs"
+import {
+  FeedbackCard,
+  InfoCallout,
+  Principles,
+  ResourceCard,
+  ResourceGrid,
+  ScreenshotPanel,
+} from "@/components/content/getting-started"
+import { TokenDiagram } from "@/components/content/token-diagram"
+import { RepoTab, RepoTabs } from "@/components/content/repo-tabs"
+import { GuideCard } from "@/components/content/getting-started"
 
 /** Stand-ins for legacy nimbus-ui pieces some Storybook pages embed inline. */
 function InlineMessage({ description }: { variant?: string; description?: React.ReactNode }) {
@@ -42,6 +56,20 @@ const components = {
   ValidationDemo,
   ContrastConsistencyTable,
   PaletteFamilySwatches,
+  // getting started + design tokens overview
+  CodeBlock,
+  CodeFile,
+  CommandTabs,
+  FeedbackCard,
+  InfoCallout,
+  Principles,
+  ResourceCard,
+  ResourceGrid,
+  ScreenshotPanel,
+  TokenDiagram,
+  RepoTab,
+  RepoTabs,
+  GuideCard,
 }
 
 export function MdxBody({ source, format = "mdx" }: { source: string; format?: "mdx" | "md" }) {
@@ -51,6 +79,9 @@ export function MdxBody({ source, format = "mdx" }: { source: string; format?: "
         source={source}
         components={components}
         options={{
+          // All MDX here comes from this repo or the vendored Nimbus source, so allow plain JS
+          // expressions in props (e.g. <CommandTabs options={[…]} />); eval-style JS stays blocked.
+          blockJS: false,
           mdxOptions: {
             format,
             remarkPlugins: [remarkGfm],

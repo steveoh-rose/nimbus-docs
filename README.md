@@ -5,13 +5,24 @@ styled with the Nimbus design tokens and using the Nimbus asset icons for its ow
 
 It follows the Nimbus structure:
 
-- **Foundations**: grid system and tone of voice (hand-written, in `content/foundations`)
-- **Tokens** from `cc-design-tokens`: colors, typography, spacing, shadows
+- **Getting started**: welcome, guides for designers and developers, contributing, working with AI
+  (hand-written, in `content/getting-started`)
+- **Design tokens** from `cc-design-tokens`: overview, all tokens, colours, typography, dimension,
+  shadow, borders (plus tone of voice and the colour system, hand-written in `content/foundations`)
 - **Icons** from `nimbus-assets`: searchable app and brand icon sets
 - **Components** from `nimbus-ui/src/core`: live previews, source and prop tables, generated
-  from the same Storybook stories and MDX pages
+  from the same Storybook stories and MDX pages, with usage rules from `docs/*.docs.md`
 - **Patterns**: form validation, with a live demo (hand-written, in `content/patterns`)
-- **Getting started** guides from the nimbus-ui README and Storybook docs
+
+### Component usage rules
+
+`docs/<name>.docs.md` holds the usage rules for each component (front matter, overview, usage
+guidance, usage, do / don't, implementation notes). `src/lib/component-rules.ts` maps each file to
+a component and the site shows them on the component's Overview and Usage tabs. The Examples and
+API reference sections of those files aren't published: their code uses props the components don't
+have, and each page already has live examples and a generated prop table. Components with rules
+but no code yet (Select, Drawer, ...) get a guidelines-only page, listed under `GUIDELINES_ONLY` in
+`src/lib/nimbus-nav.ts`.
 
 ## How it works
 
@@ -32,11 +43,13 @@ Pages are generated from that source:
 
 | Route | Source |
 | --- | --- |
-| `/docs/components/[name]` | each component's `*.mdx` + `*.stories.tsx` (Storybook doc blocks are mapped onto site components) |
+| `/docs/components/[name]` | each component's `*.mdx` + `*.stories.tsx` (Storybook doc blocks are mapped onto site components), plus the usage guidance from `docs/<name>.docs.md` |
+| `/docs/components/[name]/usage` | the Usage tab: usage rules, do / don't and implementation notes from `docs/<name>.docs.md` (only for components with a rules file) |
 | `/docs/foundations/tokens` | searchable index of every token (color, typography, spacing, shadows); reads `cc-design-tokens` built CSS variables + shadow tokens directly |
-| `/docs/foundations/{colors,typography,spacing,size,borders,layout,icons}` | one page per token category, reusing the same token-reading helpers as the index; `nimbus-assets` icon components are read directly |
+| `/docs/foundations/{colors,typography,dimension,shadow,borders,layout}` | one page per token category, reusing the same token-reading helpers as the index |
 | `/docs/components` | components overview: thumbnail grid split into core and complex components |
-| `/docs/introduction` etc. | nimbus-ui README / CONTRIBUTING / docs pages |
+| `/docs/introduction`, `/docs/for-designers`, ... | `content/getting-started/<name>.mdx` (not synced; edit directly). `/docs/testing-guide` still comes from nimbus-ui |
+| `/docs/icons`, `/docs/icons/{app,brand}` | `nimbus-assets` icon components, read directly |
 | `/docs/foundations/[name]`, `/docs/patterns/[name]` | `content/<section>/<name>.mdx` (not synced; edit directly) |
 
 Live previews run the real Nimbus components. Example code is read from the story source, and the
@@ -68,7 +81,7 @@ Every push to `main`, including the automated sync commits, triggers a deploymen
 
 ## Notes
 
-- Code uses Roboto Mono with the Night Owl Shiki theme (`src/components/code-block.tsx`, `mdx-pre.tsx`).
+- Code uses Geist Mono with the GitHub Light Shiki theme on pale panels (`src/components/code-block.tsx`, `mdx-pre.tsx`).
 - Nimbus is light-only, so there is no dark mode; previews always render on a white surface.
 - Nimbus core components are pinned to the same versions as nimbus-ui (`react-aria`, `react-aria-components`,
   `react-stately`, ...). Keep them in step when nimbus-ui upgrades.

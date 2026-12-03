@@ -4,7 +4,7 @@ import * as brandIcons from "@nimbus/assets/icons/brand"
 
 import type { ReelData } from "@/components/showcase/nimbus-reel"
 import { PALETTE_FAMILIES, PALETTE_STEPS, allTokens, contrastRatio } from "@/lib/tokens"
-import { documentedComponents } from "@/lib/nimbus-nav"
+import { documentedComponents, isGuidelinesOnly } from "@/lib/nimbus-nav"
 
 const round2 = (n: number) => Math.round(n * 100) / 100
 
@@ -44,7 +44,7 @@ export function reelData(): ReelData {
       contrastOnRest: round2(contrastRatio(primary, "#ffffff")),
     },
     stats: {
-      components: documentedComponents().length,
+      components: documentedComponents().filter((c) => !isGuidelinesOnly(c.name)).length,
       tokens: tokenCount,
       icons: appIconCount + brandIconCount,
       appIcons: appIconCount,

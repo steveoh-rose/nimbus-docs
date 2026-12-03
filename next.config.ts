@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Pages merged or moved in the design-system docs restructure.
+  async redirects() {
+    return [
+      { source: "/docs/foundations/size", destination: "/docs/foundations/dimension", permanent: true },
+      { source: "/docs/foundations/spacing", destination: "/docs/foundations/dimension", permanent: true },
+      { source: "/docs/foundations/icons", destination: "/docs/icons", permanent: true },
+    ];
+  },
   sassOptions: {
     // Nimbus SCSS does `@use 'tokens'` / `@use 'mixins'` (Storybook's includePaths).
     loadPaths: [nimbus("styles/tokens"), nimbus("styles/mixins")],

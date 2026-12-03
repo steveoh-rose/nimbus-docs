@@ -1,55 +1,38 @@
-import fs from "node:fs"
-import path from "node:path"
 import Link from "next/link"
 
 import { BrandBackdrop } from "@/components/brand/brand-backdrop"
 import { NimbusLogo, Trail } from "@/components/brand/brand-art"
-import { mainNav, sidebarNav, siteConfig } from "@/lib/nav-config"
-
-function sources() {
-  try {
-    const meta = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src", "nimbus", "SOURCE.json"), "utf8"))
-    return meta.sources as Record<string, { version: string }>
-  } catch {
-    return null
-  }
-}
-
-const COLUMNS = mainNav.map((tab) => ({
-  title: tab.title,
-  items: sidebarNav
-    .filter((g) => g.section === tab.title)
-    .flatMap((g) => g.items)
-    .slice(0, 5),
-}))
+import { GitHubMarkIcon } from "@/components/icons"
+import { footerNav, siteConfig } from "@/lib/nav-config"
 
 export function SiteFooter() {
-  const src = sources()
   return (
     <footer className="relative isolate mt-auto overflow-hidden text-white">
       <BrandBackdrop tone="navy" hatch={false} />
-      <div aria-hidden className="pointer-events-none absolute -top-20 -right-24 hidden opacity-30 lg:block">
-        <Trail name="zig" width={340} progress={1} />
+      <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 hidden opacity-50 lg:block">
+        <Trail name="zig" width={420} progress={1} />
       </div>
-      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-4 py-14 lg:grid-cols-[1.2fr_2fr] lg:px-8">
+      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 pt-14 pb-10 lg:grid-cols-[300px_1fr] lg:gap-[240px] lg:px-8">
         <div>
           <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block">
-            <NimbusLogo width={120} color="#fff" />
+            <NimbusLogo width={260} color="#fff" />
           </Link>
-          <p className="mt-4 font-heading text-lg font-semibold text-[var(--color-brand-aqua)]">collaborate. accelerate.</p>
-          <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-white/65">
-            The design system behind Console Connect — tokens, components and patterns, documented from the
-            source they ship from.
+          <p className="mt-5 font-heading text-[1.15rem] font-semibold text-[var(--color-brand-aqua)]">
+            collaborate. accelerate.
+          </p>
+          <p className="mt-3 max-w-[38ch] text-[0.875rem] leading-relaxed text-white/75">
+            Nimbus is the design system behind Console Connect. Built from accessible components, tokens, and
+            patterns to help you create cohesive, customisable user experiences.
           </p>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          {COLUMNS.map((col) => (
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+          {footerNav.map((col) => (
             <div key={col.title}>
-              <h2 className="mb-3 font-heading text-sm font-semibold text-white">{col.title}</h2>
-              <ul className="space-y-2">
+              <h2 className="mb-4 font-heading text-[0.8rem] font-semibold text-white">{col.title}</h2>
+              <ul className="space-y-2.5">
                 {col.items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="text-sm text-white/65 transition-colors hover:text-white">
+                    <Link href={item.href} className="text-[0.85rem] text-white/70 transition-colors hover:text-white">
                       {item.title}
                     </Link>
                   </li>
@@ -60,20 +43,16 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="relative border-t border-white/10 bg-[var(--color-brand-navy)]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-white/55 lg:px-8">
-          <span>
-            {src
-              ? `Generated from nimbus-ui v${src["nimbus-ui"].version} · cc-design-tokens v${src["cc-design-tokens"].version} · nimbus-assets v${src["nimbus-assets"].version}`
-              : "Generated from nimbus-ui, cc-design-tokens and nimbus-assets"}
-          </span>
-          <span className="flex gap-4">
-            <Link href="/showcase" className="transition-colors hover:text-white">
-              Showcase reel
-            </Link>
-            <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">
-              GitHub
-            </a>
-          </span>
+        <div className="mx-auto flex max-w-[1440px] items-center justify-end px-4 py-4 lg:px-8">
+          <a
+            href={siteConfig.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-xs text-white/60 transition-colors hover:text-white"
+          >
+            <GitHubMarkIcon className="size-4 text-white" />
+            GitHub
+          </a>
         </div>
       </div>
     </footer>
