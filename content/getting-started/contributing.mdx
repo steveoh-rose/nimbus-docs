@@ -1,0 +1,193 @@
+---
+title: Contributing
+description: Help Nimbus grow by sharing ideas and contributing improvements.
+---
+
+## Participation
+
+The design system is part of everyday shaping and shipping work. Product designers and engineers across Technology own it and contribute to it as part of their normal work, using their judgment about how best to use it and when to contribute back.
+
+There's no central team that builds the design system or approves your changes, however, the Design Team have made significant architectural changes across how we use and work with Nimbus, taking on the role of custodians.
+
+The upside to this is that you're not waiting on someone else's cycle. The trade-off is that the call is yours, with support from the Designers around you.
+
+### What counts as a contribution?
+
+Contributions fall into five types across Design Tools and Code. Identifying which one you're making tells you how to proceed.
+
+- **Tokens:** creating, changing, updating, or deprecating a token.
+- **Icons:** creating, updating, or deprecating an icon.
+- **Components:** creating or updating a component or variant or deprecating one.
+- **Patterns:** adding, changing, or deprecating a pattern.
+- **Documentation:** adding, updating, or deprecating any documentation.
+
+Within each type there are three levels of contribution to think about:
+
+|               | Small                                                          | Medium                                        | Large                                          |
+| ------------- | -------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------- |
+| Tokens        | Fixing an incorrect value or a naming typo.                    | Creating a new token or category.             | Foundational rework of the token architecture. |
+| Icons         | Creating an icon that follows existing naming and category conventions. | Deprecating an icon other teams may be using. | Replacing the icon system.                     |
+| Components    | Fixing a defect in design, code, or documentation.             | Creating a new core component.                | Breaking changes to components.                |
+| Patterns      | Fixing errors or unclear language.                             | Creating a new pattern.                       | Reworking a core interaction pattern.          |
+| Documentation | Fixing typos, broken links, or out-of-date information.        | Creating new documentation sections.          | Restructuring the documentation.               |
+
+<InfoCallout>
+  Before you begin making large contributions please reach out to the designers in our [#nimbus](https://consoleconnect.slack.com/archives/CMAV1497S) slack channel. The priority is to empower teams to deliver value faster, to avoid being a bottleneck the Design team welcome any contribution. Please involve the design team in **Medium** or **Large** contributions so they can guide you through the process.
+</InfoCallout>
+
+### Contributing components to Nimbus Core
+
+Nimbus has been going through significant changes to create a well-maintained set of **core** components to function as building blocks for the more complex components in our library. Using [React Aria](https://react-spectrum.adobe.com/react-aria/) as a headless library, we've rebuilt our core components. As a result, contributions to `/core` are treated as **Large** contributions automatically.
+
+Involve the design team as early as possible to discuss core components.
+
+## Contribute as an Engineer
+
+The Nimbus design system is the result of community engineering contributions. Depending on the type of contributions, there are slight changes in process that will help us maintain the quality of the design system.
+
+<RepoTabs>
+<RepoTab name="nimbus-ui">
+
+#### Installation
+
+Use the CLI to scaffold a new project directly from the terminal:
+
+<CommandTabs
+  options={[
+    { label: "SSH", command: "git clone git@github.com:ConsoleConnect/nimbus-ui.git" },
+    { label: "HTTPS", command: "git clone https://github.com/ConsoleConnect/nimbus-ui.git" },
+    { label: "GitHub CLI", command: "gh repo clone ConsoleConnect/nimbus-ui" },
+  ]}
+/>
+
+Install nvm and switch to the correct node version:
+
+```text
+nvm use
+```
+
+Install dependencies
+
+```text
+npm install
+```
+
+Sometimes, install might fail due to peer dependencies. You can try running the install with the `npm install --legacy-peer-deps` flag to bypass peerDependency auto-installation.
+
+#### Contributing to nimbus-ui
+
+Nimbus separates contributions into two namespaces so the library can evolve without disrupting existing consumers `nimbus-ui/core` and `nimbus-ui`.
+
+<CodeFile title="App.tsx" icon="react">
+
+```tsx
+// New core components redesigned React Aria
+import { Switch } from '@console/nimbus-ui/core';
+
+// Legacy import for backward-compatible fixes
+import { Button } from '@console/nimbus-ui';
+```
+
+</CodeFile>
+
+**1. Use React Aria Components**
+
+Use React Aria primitives for accessible behaviour instead of rebuilding keyboard and focus logic.
+
+- Preserve semantics, accessible names, and keyboard navigation.
+- Cover relevant states with tests, stories, and usage guidance.
+- For Dialog and Drawer, check focus entry, dismissal, and return to the trigger.
+
+**2. Use tokens and SCSS modules**
+
+Scope styles in `[Component].module.scss` and reuse Nimbus design tokens rather than hardcoded values.
+
+- Use `@console/cc-design-tokens`.
+- Follow existing token conventions and document new values.
+- Reuse `src/styles/mixins/` for shared styling utilities between elements & components.
+
+**3. Component structure**
+
+Follow the Drawer folder pattern for implementation, scoped styles, and Storybook stories.
+
+- Export core components from `src/core/index.ts`; legacy exports use `src/index.ts`.
+- When updating docs, make sure to…
+- Before review, use the `.nvmrc` Node version and run the applicable package.json checks.
+
+```text
+src/core/[Component]/
+├── __stories__
+│   ├── Component.mdx
+│   ├── ComponentArgTypes.ts
+│   └── Component.stories.tsx
+├── __tests__
+│   └── Component.test.tsx
+├── Component.module.scss
+├── Component.tsx
+└── index.ts
+```
+
+</RepoTab>
+<RepoTab name="nimbus-assets">
+
+#### Installation
+
+Clone the repository from the terminal:
+
+<CommandTabs
+  options={[
+    { label: "SSH", command: "git clone git@github.com:ConsoleConnect/nimbus-assets.git" },
+    { label: "HTTPS", command: "git clone https://github.com/ConsoleConnect/nimbus-assets.git" },
+    { label: "GitHub CLI", command: "gh repo clone ConsoleConnect/nimbus-assets" },
+  ]}
+/>
+
+Install nvm and switch to the correct node version, then install dependencies:
+
+```text
+nvm use
+npm install
+```
+
+</RepoTab>
+<RepoTab name="cc-design-tokens">
+
+#### Installation
+
+Clone the repository from the terminal:
+
+<CommandTabs
+  options={[
+    { label: "SSH", command: "git clone git@github.com:ConsoleConnect/cc-design-tokens.git" },
+    { label: "HTTPS", command: "git clone https://github.com/ConsoleConnect/cc-design-tokens.git" },
+    { label: "GitHub CLI", command: "gh repo clone ConsoleConnect/cc-design-tokens" },
+  ]}
+/>
+
+Install nvm and switch to the correct node version, then install dependencies:
+
+```text
+nvm use
+npm install
+```
+
+</RepoTab>
+</RepoTabs>
+
+### Guidelines
+
+Engineering has specific guides that will help you write efficient and clean code.
+
+<ResourceGrid>
+  <GuideCard title="JavaScript Guidelines">Conventions for writing consistent, maintainable JavaScript.</GuideCard>
+  <GuideCard title="How to release">Guidance for preparing and publishing Nimbus UI releases.</GuideCard>
+  <GuideCard title="Working with React">Patterns and conventions for building React components.</GuideCard>
+</ResourceGrid>
+
+## Contribute as a Designer
+
+Nimbus grows through collaboration. Product designers are encouraged to propose improvements and work with the design system team to shape, review, and deliver them.
+
+- Branch the Component Library for fixes and small changes. For larger contributions, prepare a component spec that meets the Definition of Ready and discuss it with the other designers.
+- Submit for review and follow the Figma contribution guidelines and request design review before moving to implementation.
+- Once approved, update the component documentation, hand over to engineering or Steve Rose, and reviewed for visual accuracy, behaviour, and accessibility before release.

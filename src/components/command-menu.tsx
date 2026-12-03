@@ -23,15 +23,17 @@ const sections = Object.entries(
 
 /** Sections inside pages that people search for by name. */
 const JUMP_TO = [
-  { title: "Brand colors", href: "/docs/foundations/colors#color-brand", keywords: "navy pink purple" },
-  { title: "Brand gradients", href: "/docs/foundations/colors#brand-gradients", keywords: "purple-rain luscious-green blue-hour the-way-of-water" },
-  { title: "Palette colors", href: "/docs/foundations/colors#color-palette", keywords: "sky lavender ocean emerald gold amber ruby graphite stone slate" },
-  { title: "Semantic colors", href: "/docs/foundations/colors#color-semantic", keywords: "text bg system status" },
-  { title: "All tokens (searchable)", href: "/docs/foundations/tokens#all-tokens", keywords: "css scss variables" },
-  { title: "App icons", href: "/docs/foundations/icons#app", keywords: "currentColor" },
-  { title: "Brand icons", href: "/docs/foundations/icons#brand", keywords: "gradient contrastMode illustration" },
-  { title: "Border radius", href: "/docs/foundations/borders#radius", keywords: "rounded corners" },
-  { title: "Proposed 4pt sizing scale", href: "/docs/foundations/size#proposed-4pt-scale", keywords: "size scale" },
+  { title: "Brand colours", href: "/docs/foundations/colors#brand-colours", keywords: "navy pink purple colors" },
+  { title: "Brand gradients", href: "/docs/foundations/colors#gradients", keywords: "purple-rain luscious-green blue-hour the-way-of-water" },
+  { title: "Palette colours", href: "/docs/foundations/colors#palette-colours", keywords: "sky lavender ocean emerald gold amber ruby graphite stone slate colors" },
+  { title: "Semantic colours", href: "/docs/foundations/colors#semantic-colours", keywords: "text bg system status colors" },
+  { title: "All tokens (searchable)", href: "/docs/foundations/tokens", keywords: "css scss javascript figma variables" },
+  { title: "Spacing scale", href: "/docs/foundations/dimension#spacing", keywords: "spacer margin padding gap" },
+  { title: "Proposed 4pt sizing scale", href: "/docs/foundations/dimension#size", keywords: "size scale" },
+  { title: "Shadow scale", href: "/docs/foundations/shadow", keywords: "elevation box-shadow" },
+  { title: "Border radius", href: "/docs/foundations/borders#border-radius", keywords: "rounded corners" },
+  { title: "App icons", href: "/docs/icons/app", keywords: "currentColor" },
+  { title: "Brand icons", href: "/docs/icons/brand", keywords: "gradient contrastMode illustration" },
   { title: "Breakpoints & screen sizes", href: "/docs/foundations/layout#breakpoints", keywords: "responsive grid" },
   { title: "Layout anatomy", href: "/docs/foundations/layout#layout-anatomy", keywords: "columns gutter grid" },
   { title: "Showcase reel", href: "/showcase", keywords: "video motion animation" },
@@ -63,13 +65,12 @@ export function CommandMenu() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border bg-muted pr-2 pl-4 text-sm text-muted-foreground transition-colors hover:border-[var(--color-primary-200)] hover:bg-background sm:max-w-[17rem] sm:flex-none sm:basis-[17rem]"
+        className="flex h-[30px] min-w-0 flex-1 items-center gap-2.5 rounded-md border bg-[var(--color-bg-200)] pr-1.5 pl-3.5 text-[0.75rem] text-foreground/80 transition-colors hover:border-[var(--color-primary-200)] hover:bg-background sm:max-w-[16.25rem] sm:flex-none sm:basis-[16.25rem]"
       >
         <SearchIcon className="size-4 shrink-0" />
-        <span className="flex-1 truncate text-left">Search the docs</span>
-        <kbd className="pointer-events-none hidden select-none items-center gap-1 text-[11px] font-semibold sm:flex">
-          <span className="rounded-full border bg-background px-2 py-0.5">Ctrl</span>
-          <span className="rounded-full border bg-background px-2 py-0.5">K</span>
+        <span className="flex-1 truncate text-left">Search documentation…</span>
+        <kbd className="pointer-events-none hidden select-none rounded border bg-background px-1.5 py-px font-mono text-[10px] text-muted-foreground sm:block">
+          Ctrl K
         </kbd>
         <span className="sr-only">Search docs</span>
       </button>

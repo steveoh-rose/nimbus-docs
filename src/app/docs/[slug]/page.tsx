@@ -2,39 +2,35 @@ import { notFound } from "next/navigation"
 
 import { DocShell } from "@/components/doc-shell"
 import { MdxBody } from "@/components/nimbus/mdx-body"
+import { listContent, readContent } from "@/lib/content"
 import { getHeadings } from "@/lib/mdx"
 import { readDocFile } from "@/lib/nimbus"
 
 export const dynamicParams = false
 
-/** Getting-started guides, sourced from nimbus-ui's README / CONTRIBUTING / Storybook docs pages. */
-const GUIDES = {
-  introduction: {
-    title: "Introduction",
-    description: "Nimbus UI is the React library counterpart of Console Connect's design system.",
-    file: "README.md",
-  },
-  contributing: {
-    title: "Contributing",
-    description: "How to develop, test and release changes to Nimbus.",
-    file: "CONTRIBUTING.md",
-  },
+/**
+ * Getting-started pages. Most are hand-written in content/getting-started; the testing guide is
+ * still read from nimbus-ui's Storybook docs.
+ */
+const SYNCED_GUIDES = {
   "testing-guide": {
-    title: "Testing Guide",
+    title: "Testing guide",
     description: "Testing a local Nimbus package in a consuming app.",
     file: "pages/testing-guide.mdx",
   },
 } as const
 
 export function generateStaticParams() {
-  return Object.keys(GUIDES).map((slug) => ({ slug }))
+  return [...listContent("getting-started"), ...Object.keys(SYNCED_GUIDES)].map((slug) => ({ slug }))
 }
 
 type PageProps = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
-  const g = GUIDES[slug as keyof typeof GUIDES]
+  const page = readContent("getting-started", slug)
+  if (page) return { title: page.title, description: page.description }
+  const g = SYNCED_GUIDES[slug as keyof typeof SYNCED_GUIDES]
   return g ? { title: g.title } : {}
 }
 
@@ -59,9 +55,18 @@ function clean(raw: string) {
 
 export default async function GuidePage({ params }: PageProps) {
   const { slug } = await params
-  const guide = GUIDES[slug as keyof typeof GUIDES]
-  if (!guide) notFound()
 
+  const page = readContent("getting-started", slug)
+  if (page) {
+    return (
+      <DocShell title={page.title} description={page.description} headings={getHeadings(page.body)}>
+        <MdxBody source={page.body} />
+      </DocShell>
+    )
+  }
+
+  const guide = SYNCED_GUIDES[slug as keyof typeof SYNCED_GUIDES]
+  if (!guide) notFound()
   const source = clean(readDocFile(guide.file))
   return (
     <DocShell title={guide.title} description={guide.description} headings={getHeadings(source)}>

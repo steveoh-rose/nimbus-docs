@@ -1,0 +1,55 @@
+---
+title: Overview
+description: Design tokens are the foundational building blocks of Nimbus. They store core visual attributes such as colours, typography, and spacing.
+---
+
+## What are design tokens?
+
+Design tokens are names and values that drive our design decisions. They help guide designers and engineers & LLMs in these design decisions throughout our products. From colour and fonts to spacing and breakpoints, design tokens capture all values.
+
+## Why design tokens?
+
+Tokens are reusable design decisions built on standardised naming and WCAG guidelines, making them far more adaptable across platforms like CSS, Sass and JavaScript; holding more meaning than standard variables.
+
+<TokenDiagram
+  from={{ label: "{color.primary.300}", icon: "token" }}
+  to={[
+    { label: "var(--color-primary-300)", icon: "css" },
+    { label: "$color-primary-300", icon: "scss" },
+    { label: "colorPrimary300", icon: "js" },
+  ]}
+/>
+
+## What are token types?
+
+The real power of design tokens is their structure. Tokens enforce context through their naming conventions. We divide our Design Token system into three categories:
+
+### Global tokens
+
+Global tokens represent primitive, context-agnostic values arranged on a scale. They act as the base layer of a design system. They lack semantic context and should rarely be used directly in designs or code.
+
+<TokenDiagram from={{ label: "#0674E4", swatch: "#0674E4" }} to={[{ label: "color.palette.sky.500", swatch: "#0674E4" }]} />
+
+### Semantic tokens
+
+Semantic tokens define purpose instead of raw values.
+
+- They make switching between Light Mode, Dark Mode, or brand themes effortless. The component stays the same; only the underlying semantic token changes.
+- Follow a specific naming convention formula.
+
+<TokenDiagram from={{ label: "color.palette.sky.500", swatch: "#0674E4" }} to={[{ label: "color.primary.300", swatch: "#0674E4" }]} />
+
+### Component tokens
+
+Component tokens are scoped to specific UI elements, mapping semantic tokens directly to component parts.
+
+- Component Groups that are shared tokens used across similar component groups, like inputs or buttons.
+- One-off Components such as custom tokens for unique UI elements that don't fit a standard group (e.g. Network Topology or Billing Profile Cards).
+
+<TokenDiagram from={{ label: "color.primary.300", swatch: "#0674E4" }} to={[{ label: "button.color.bg.primary", swatch: "#0674E4" }]} />
+
+### Resources & guides
+
+- [All tokens](/docs/foundations/tokens) — every token, searchable by name or value
+- [Colour system](/docs/foundations/color-system) — how the palette and semantic colours are built
+- [cc-design-tokens on GitHub](https://github.com/ConsoleConnect/cc-design-tokens) — the source of every token on this site

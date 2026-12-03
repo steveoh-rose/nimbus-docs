@@ -157,3 +157,30 @@ export function semanticTokens(): Array<{ group: string; tokens: SemanticToken[]
   }
   return groups
 }
+
+export type ShadowSpec = { name: string; token: string; x: number; y: number; blur: number; hex: string; alpha: number }
+
+const SHADOW_ORDER = ["container", "navbar", "sidebar", "hover", "modal"]
+
+/** Shadow tokens from the built CSS, broken into their parts (offset, blur, colour, opacity). */
+export function shadowSpecs(): ShadowSpec[] {
+  const out: ShadowSpec[] = []
+  for (const t of allTokens().filter((t) => t.name.startsWith("--shadow-"))) {
+    const m = /^(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px\s+rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(t.value)
+    if (!m) continue
+    const hex = "#" + [m[4], m[5], m[6]].map((n) => Number(n).toString(16).padStart(2, "0")).join("").toUpperCase()
+    out.push({ name: t.name.slice(2), token: t.name, x: +m[1], y: +m[2], blur: +m[3], hex, alpha: +m[7] })
+  }
+  const rank = (s: ShadowSpec) => {
+    const i = SHADOW_ORDER.indexOf(s.name.replace(/^shadow-/, ""))
+    return i < 0 ? 99 : i
+  }
+  return out.sort((a, b) => rank(a) - rank(b))
+}
+
+/** px value of a token like "15px" or "1.14rem" (Nimbus apps use a 14px root). */
+export function toPx(value: string, rootPx = 14): number {
+  const n = parseFloat(value)
+  if (value.endsWith("rem")) return Math.round(n * rootPx)
+  return n
+}

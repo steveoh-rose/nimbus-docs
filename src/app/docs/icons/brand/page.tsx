@@ -1,16 +1,14 @@
 import * as brandIcons from "@nimbus/assets/icons/brand"
 
 import { DocShell } from "@/components/doc-shell"
-import { CodeBlock } from "@/components/code-block"
 import { IconGallery } from "@/components/nimbus/icon-gallery"
 import { LegacyCloud } from "@/components/brand/brand-art"
 import { BrandIconStrip } from "@/components/brand/brand-icon-strip"
 
-export const metadata = { title: "Icons" }
+export const metadata = { title: "Brand icons" }
 
 const HEADINGS = [
-  { depth: 2 as const, text: "App icons", slug: "app" },
-  { depth: 2 as const, text: "Brand icons", slug: "brand" },
+  { depth: 2 as const, text: "Usage", slug: "usage" },
   { depth: 3 as const, text: "What changed", slug: "brand-changes" },
   { depth: 3 as const, text: "Gallery", slug: "brand-gallery" },
 ]
@@ -18,27 +16,17 @@ const HEADINGS = [
 // Brand SVGs in nimbus-assets' first asset commit (907a8aa, March 2024).
 const BRAND_ICONS_AT_LAUNCH = 105
 
-export default function IconsPage() {
+export default function BrandIconsPage() {
   const brandCount = Object.keys(brandIcons).filter((k) => k !== "default").length
   return (
     <DocShell
-      title="Icons"
-      description="App and brand icons from @console/nimbus-assets. App icons take their color from currentColor and their size from font-size; brand icons take a gradient and a contrast mode."
+      title="Brand icons"
+      description="Illustrative two-tone icons for marketing, empty states and feature highlights, drawn in the brand gradients."
       headings={HEADINGS}
     >
       <div className="space-y-14">
-        <section id="app" className="scroll-mt-24">
-          <h2 className="mb-2 text-2xl font-semibold tracking-tight">App icons</h2>
-          <p className="mb-4 max-w-[70ch] text-[15px] leading-relaxed text-muted-foreground">
-            Single-color UI icons. Set their color with CSS <code className="font-mono text-[13px]">color</code> and
-            their size with <code className="font-mono text-[13px]">font-size</code>.
-          </p>
-          <CodeBlock code={"import { Add } from '@console/nimbus-assets/icons/app';\n\n<Add />"} lang="tsx" className="mt-0 mb-8" />
-          <IconGallery set="app" />
-        </section>
-
-        <section id="brand" className="scroll-mt-24">
-          <h2 className="mb-2 text-2xl font-semibold tracking-tight">Brand icons</h2>
+        <section id="usage" className="scroll-mt-24">
+          <h2 className="mb-2 font-heading text-[1.6rem] font-semibold tracking-tight">Usage</h2>
           <p className="mb-6 max-w-[70ch] text-[15px] leading-relaxed text-muted-foreground">
             Illustrative icons for marketing and empty states. Each is a React component with a{" "}
             <code className="font-mono text-[13px]">gradient</code> prop (<code className="font-mono text-[13px]">purple-rain</code>{" "}

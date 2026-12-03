@@ -1,0 +1,87 @@
+---
+title: For developers
+description: Essential packages and guidelines on setting up your environment to code.
+---
+
+## Get familiar with code
+
+Explore the Frontend Documentation for everything you need to get started, including setup guides for your IDE, information on tooling, and an overview of the Portal structure.
+
+## Design system packages
+
+We have 3 dedicated packages in the design system where you can directly contribute to its ongoing development and improvement.
+
+<ResourceGrid>
+  <ResourceCard icon="npm" title="@console/nimbus-ui" href="https://github.com/ConsoleConnect/nimbus-ui">React core components for building products & interfaces.</ResourceCard>
+  <ResourceCard icon="npm" title="@console/nimbus-assets" href="https://github.com/ConsoleConnect/nimbus-assets">Shared icons and brand assets for use in React applications.</ResourceCard>
+  <ResourceCard icon="npm" title="@console/cc-design-tokens" href="https://github.com/ConsoleConnect/cc-design-tokens">Shared design tokens for styling and theming CSS & JS applications.</ResourceCard>
+</ResourceGrid>
+
+## Installation
+
+How to install and set up Nimbus packages in your project.
+
+<CommandTabs
+  options={[
+    { label: "npm", command: "npm i @console/nimbus-ui@latest @console/nimbus-assets@latest @console/cc-design-tokens@latest" },
+    { label: "pnpm", command: "pnpm add @console/nimbus-ui@latest @console/nimbus-assets@latest @console/cc-design-tokens@latest" },
+    { label: "yarn", command: "yarn add @console/nimbus-ui@latest @console/nimbus-assets@latest @console/cc-design-tokens@latest" },
+  ]}
+/>
+
+React & Typescript is a core part of our front-end architecture. We take great care in designing components that are easy-to-use and flexible enough to handle unique configurations.
+
+## Usage
+
+Nimbus UI is split into two different sections. All legacy components can be found `@console/nimbus-ui`, And our new primitive components can be found at `@console/nimbus-ui/core`.
+
+<CodeFile title="App.tsx" icon="react">
+
+```tsx
+import { Button } from '@console/nimbus-ui/core';
+```
+
+</CodeFile>
+
+React & Typescript is a core part of our front-end architecture. We take great care in designing components that are easy-to-use and flexible enough to handle unique configurations.
+
+<CodeFile title="AdminPanel.tsx" icon="react">
+
+```tsx
+import React from 'react';
+import { Switch } from '@console/nimbus-ui/core';
+
+const App = () => {
+  return (
+    <div>
+      <Switch size="lg">Notifications</Switch>
+      <Switch size="lg">Verbose logs</Switch>
+      <Switch size="lg">Consolidate API</Switch>
+    </div>
+  );
+};
+
+export default App;
+```
+
+</CodeFile>
+
+## Versioning
+
+Releases are handled by the Jenkins pipeline "WP - nimbus-ui". Whenever a PR gets merged in main, the CI pipeline will automatically build and publish a new version of this package, based on merged commit messages. When installing these libraries it’s a good idea to use
+
+<CodeFile title="package.json" icon="json">
+
+```json
+"@console/nimbus-ui": "^8.19.2",
+```
+
+</CodeFile>
+
+### Conventional Commits
+
+The commit contains the following structural elements, to communicate intent to the consumers of your library:
+
+- `fix:` a commit of the type fix patches a bug in your codebase
+- `feat:` a commit of the type feat introduces a new feature to the codebase
+- `BREAKING CHANGE:` a commit that has a footer BREAKING CHANGE:

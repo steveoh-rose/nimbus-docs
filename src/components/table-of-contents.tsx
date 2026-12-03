@@ -2,8 +2,11 @@
 
 import * as React from "react"
 
+import { usePathname } from "next/navigation"
+
 import { cn } from "@/lib/utils"
 import type { Heading } from "@/lib/mdx"
+import { sectionOf, sectionTheme } from "@/lib/nav-config"
 
 /** "On this page" list with scroll tracking; the active entry carries the brand gradient bar. */
 export function TableOfContents({
@@ -14,6 +17,7 @@ export function TableOfContents({
   className?: string
 }) {
   const [active, setActive] = React.useState<string | null>(null)
+  const theme = sectionTheme(sectionOf(usePathname()))
 
   React.useEffect(() => {
     const els = headings
@@ -39,9 +43,11 @@ export function TableOfContents({
   if (headings.length === 0) return null
 
   return (
-    <aside className={cn("sticky top-24 hidden h-fit max-h-[calc(100vh-7rem)] w-56 shrink-0 overflow-y-auto pt-8 xl:block", className)}>
-      <h4 className="brand-kicker mb-3">On this page</h4>
-      <ul className="flex flex-col border-l-2 border-[var(--border)] text-[0.85rem]">
+    <aside className={cn("sticky top-24 hidden h-fit max-h-[calc(100vh-7rem)] w-56 shrink-0 overflow-y-auto pt-10 xl:block", className)}>
+      <h4 className="mb-3 text-[0.875rem] font-semibold" style={{ color: theme.accent }}>
+        On this page
+      </h4>
+      <ul className="flex flex-col border-l-2 border-[var(--border)] text-[0.875rem]">
         {headings.map((heading) => {
           const isActive = active === heading.slug
           return (
@@ -50,7 +56,7 @@ export function TableOfContents({
                 <span
                   aria-hidden
                   className="absolute top-1 bottom-1 -left-[2px] w-[2px] rounded-full"
-                  style={{ background: "linear-gradient(180deg, var(--color-brand-purple), var(--color-brand-aqua))" }}
+                  style={{ background: theme.bar.replace("90deg", "180deg") }}
                 />
               ) : null}
               <a
@@ -59,7 +65,7 @@ export function TableOfContents({
                 className={cn(
                   "block py-1.5 pl-4 leading-snug transition-colors hover:text-foreground",
                   heading.depth === 3 && "pl-7",
-                  isActive ? "font-semibold text-foreground" : "text-muted-foreground"
+                  isActive ? "font-semibold text-foreground" : "text-foreground/80"
                 )}
               >
                 {heading.text}

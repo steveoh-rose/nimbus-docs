@@ -1,0 +1,13 @@
+---
+title: Working with AI
+description: How AI assistants change the way we design, build and document with Nimbus.
+---
+
+## Get familiar with code
+
+Most front-end work at Console Connect now involves an AI assistant, which changes what the design system has to do:
+
+- Code Connect is what makes AI-generated front-end accurate. It tells the assistant that a given Figma layer is a specific component in our library, and what the code for it should be. Without it, an assistant pointed at a Figma file can only guess, and it usually guesses a local component. If you contribute a component and skip Code Connect, you've made the design system slightly worse at the thing people rely on it for.
+- Documentation is now read more by assistants than by people. Views of these docs are down since the start of the year, and most remaining traffic lands on the home page. People ask Claude what's in the design system rather than browsing. Thin or out-of-date docs produce wrong answers at scale.
+- AI prototypes don't use real components. They approximate them. That's fine for exploring a shape, but treat a prototype as a description of intent rather than something to translate literally. Before you build, work out which real components it was reaching for.
+- Generated code still needs someone who understands it. If you can't explain a front-end change in review, it isn't ready. If you're reviewing a large front-end PR, ask what the author was thinking. Slowing down to learn now is cheaper than owning pages nobody understands in a year.
